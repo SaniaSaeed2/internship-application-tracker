@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Applications - Internship Tracker</title>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container">
+    <h1>All Applications</h1>
+    <form class="filter-bar" action="/applications" method="GET">
+      <input
+        type="text"
+        name="search"
+        placeholder="Search by company or job title"
+        value="<%= search %>"
+      />
+      <select name="status">
+        <option value="">All Statuses</option>
+        <% statusOptions.forEach(function(option) { %>
+          <option value="<%= option %>" <%= status === option ? 'selected' : '' %>>
+            <%= option %>
+          </option>
+        <% }); %>
+      </select>
+      <button type="submit">Apply</button>
+      <a href="/applications" class="btn-secondary">Reset</a>
+    </form>
+
+    <% if (applications.length === 0) { %>
+      <p class="empty-state">No applications match your search/filter.</p>
+    <% } else { %>
+      <table class="applications-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Applied On</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% applications.forEach(function(app) { %>
+            <tr>
+              <td><%= app.companyName %></td>
+              <td><%= app.jobTitle %></td>
+              <td><%= app.location %></td>
+              <td><%= new Date(app.applicationDate).toLocaleDateString() %></td>
+              <td><span class="badge badge-<%= app.status.replace(/\s+/g, '-').toLowerCase() %>"><%= app.status %></span></td>
+              <td class="actions">
+                <a href="/applications/<%= app._id %>">View</a>
+                <a href="/applications/<%= app._id %>/edit">Edit</a>
+                <form action="/applications/<%= app._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this application?');">
+                  <button type="submit" class="btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>

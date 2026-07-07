@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>404 - Not Found</title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+  <main class="container">
+    <div class="error-page">
+      <h1>404</h1>
+      <p>The page <code><%= path %></code> doesn't exist.</p>
+      <a href="/dashboard" class="btn">Go to Dashboard</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Error <%= status %></title>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/nav') %>
+  <main class="container">
+    <div class="error-page">
+      <h1><%= status %></h1>
+      <p><%= message %></p>
+      <a href="/dashboard" class="btn">Go to Dashboard</a>
+    </div>
+  </main>
+</body>
+</html>

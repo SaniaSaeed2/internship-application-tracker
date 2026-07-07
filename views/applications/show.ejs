@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= application.companyName %> - Internship Tracker</title>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="container">
+    <a href="/applications" class="back-link">&larr; Back to all applications</a>
+
+    <div class="detail-card">
+      <h1><%= application.jobTitle %> at <%= application.companyName %></h1>
+      <span class="badge badge-<%= application.status.replace(/\s+/g, '-').toLowerCase() %>">
+        <%= application.status %>
+      </span>
+
+      <dl class="detail-list">
+        <dt>Location</dt>
+        <dd><%= application.location %></dd>
+
+        <dt>Application Date</dt>
+        <dd><%= new Date(application.applicationDate).toLocaleDateString() %></dd>
+
+        <dt>Notes</dt>
+        <dd><%= application.notes && application.notes.trim() ? application.notes : 'No notes added.' %></dd>
+      </dl>
+
+      <div class="actions">
+        <a href="/applications/<%= application._id %>/edit" class="btn">Edit</a>
+        <form action="/applications/<%= application._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this application?');">
+          <button type="submit" class="btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
