@@ -32,20 +32,6 @@ Built to practice core backend skills: Express routing, custom middleware, EJS v
 ## Scope
 
 Not included, on purpose: authentication, sessions, JWT, file uploads, aggregation pipelines. This project is scoped to core Express/Mongoose/middleware fundamentals only.
-
-## Folder Structure
-├── server.js                 # entry point
-├── models/Application.js     # Mongoose schema
-├── routes/
-│   ├── dashboard.js
-│   └── applications.js
-├── middleware/
-│   ├── logger.js              # runs on every request
-│   ├── validateApplication.js # checks input before saving
-│   ├── findApplication.js     # loads record by id, 404 if missing
-│   └── errorHandler.js        # central error handler
-├── views/                    # EJS templates
-└── public/css/style.css
 ## Routes
 
 | Method | Path                    | Purpose |
@@ -62,12 +48,12 @@ Not included, on purpose: authentication, sessions, JWT, file uploads, aggregati
 ## Setup
 
 ```bash
-git clone <your-repo-url>
+git clone <repo-url>
 cd internship-tracker
 npm install
 ```
 
-Set your database connection (or run MongoDB locally on the default port):
+Set database connection (or run MongoDB locally on the default port):
 
 ```bash
 export MONGO_URI="your-mongodb-connection-string"
